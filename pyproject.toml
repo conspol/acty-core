@@ -1,0 +1,46 @@
+[project]
+name = "acty-core"
+version = "0.1.0"
+description = "Group-only runtime core for scheduling, lifecycle, events, and cache primitives"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{ name = "Konstantin Polev", email = "70580603+conspol@users.noreply.github.com" }]
+keywords = ["asyncio", "runtime", "scheduler", "workflow"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: System :: Distributed Computing",
+]
+dependencies = [
+  "structlog>=21.5.0",
+  "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2",
+  "opentelemetry-sdk>=1.39.0",
+  "prometheus-client>=0.22.0",
+  "pytest>=9.0.0",
+  "pytest-asyncio>=1.3.0",
+  "twine>=5.1.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/conspol/acty-core"
+Repository = "https://github.com/conspol/acty-core"
+Issues = "https://github.com/conspol/acty-core/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/acty_core"]
