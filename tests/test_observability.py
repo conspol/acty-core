@@ -1,11 +1,10 @@
-import asyncio
 
 import pytest
 
 from acty_core.core.types import Job, JobId, JobResult
 from acty_core.events import EventBus
 from acty_core.events.collector import RuntimeStatsCollector
-from acty_core.lifecycle import GroupLifecycleController, GroupSpec, GroupTaskKind
+from acty_core.lifecycle import GroupLifecycleController, GroupSpec
 from acty_core.scheduler import PoolConfig, WorkStealingScheduler
 
 from .utils import AsyncIterSource, RecordingSink
@@ -20,13 +19,13 @@ async def test_all_lifecycle_events_emitted() -> None:
     spec = GroupSpec(group_id="g1", followers_total=1, warm_delay_s=0.001, payload={})
     await controller.add_group(spec)
 
-    job = await anext(controller.stream_jobs())
+    await anext(controller.stream_jobs())
     await controller.mark_primer_started("g1")
     await controller.mark_primer_done("g1")
 
     await sink.wait_for("followers_ready", count=1, timeout=1.0)
 
-    job = await anext(controller.stream_jobs())
+    await anext(controller.stream_jobs())
     await controller.mark_follower_done("g1")
 
     await sink.wait_for("group_done", count=1, timeout=1.0)

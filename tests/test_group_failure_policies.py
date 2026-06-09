@@ -206,7 +206,7 @@ async def test_group_failed_payload_includes_error_for_follower_failure() -> Non
     controller = GroupLifecycleController(event_bus=bus)
     await controller.add_group(GroupSpec(group_id="g-fail-follower", followers_total=1, warm_delay_s=0.0))
 
-    job = await controller.stream_jobs().__anext__()
+    await controller.stream_jobs().__anext__()
     await controller.mark_primer_started("g-fail-follower")
     await controller.mark_primer_done("g-fail-follower")
 

@@ -111,7 +111,7 @@ async def test_registry_ttl_expiry_with_sqlite_storage(tmp_path, fake_clock_fact
 @pytest.mark.asyncio
 async def test_registry_ttl_no_access_does_not_cleanup_sqlite(tmp_path, fake_clock_factory) -> None:
     clock = fake_clock_factory(start=0.0)
-    provider = DummyProvider()
+    DummyProvider()
     storage = SQLiteStorage(str(tmp_path / "cache.db"), time_fn=clock.time)
     handle = CacheHandle(
         group_id="g-expired",

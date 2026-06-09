@@ -11,7 +11,7 @@ from opentelemetry.trace import StatusCode
 from acty_core.core.types import Job, JobId, JobResult
 from acty_core.executors import ensure_lifecycle_executor
 import acty_core.executors as executors_module
-from acty_core.lifecycle import GroupLifecycleController, GroupSpec, GroupTaskKind
+from acty_core.lifecycle import GroupLifecycleController, GroupSpec
 from acty_core.result_handlers import FailResult, ReplaceResult, ResubmitJob
 from acty_core.telemetry import TelemetryPrivacyConfig
 from acty_core.scheduler import PoolConfig, WorkStealingScheduler

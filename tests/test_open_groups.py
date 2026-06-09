@@ -219,9 +219,9 @@ async def test_open_group_close_waits_for_pending() -> None:
     await controller.add_followers("g_pending_close", [{"n": 1}, {"n": 2}])
     await controller.close_group("g_pending_close")
 
-    dep1 = await _next_job(controller)
+    await _next_job(controller)
     await controller.mark_follower_done("g_pending_close")
-    dep2 = await _next_job(controller)
+    await _next_job(controller)
     await controller.mark_follower_done("g_pending_close")
 
     assert "g_pending_close" not in await controller.list_group_ids()

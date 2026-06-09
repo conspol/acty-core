@@ -9,7 +9,7 @@ import time
 import threading
 from collections import OrderedDict
 from dataclasses import dataclass
-from typing import Any, AsyncIterator, Callable, Iterable, Mapping, Protocol, Sequence
+from typing import Any, AsyncIterator, Callable, Iterable, Mapping, Protocol
 
 import structlog
 
