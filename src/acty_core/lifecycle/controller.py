@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import inspect
-import time
 from collections import deque
 from dataclasses import dataclass, replace as dc_replace
 from types import MappingProxyType
@@ -1952,10 +1951,7 @@ class GroupLifecycleController:
     ) -> GroupLifecycleState:
         async with self._lock:
             state = self._groups.get(group_id)
-            if state is None:
-                missing = True
-            else:
-                missing = False
+            if state is not None:
                 if state.state is not expected:
                     raise ValueError(f"expected {expected} for group {group_id}, got {state.state}")
                 return state

@@ -8,7 +8,7 @@ from acty_core.events.collector import RuntimeStatsCollector
 from acty_core.events.types import Event
 from acty_core.scheduler import LaneConfig, PoolConfig, WorkStealingScheduler
 
-from .utils import ListSource, RecordingSink, wait_until
+from .utils import RecordingSink, wait_until
 
 
 def _make_event(seq: int, type: str, ts: float, **kwargs) -> Event:
